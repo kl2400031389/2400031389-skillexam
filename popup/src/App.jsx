@@ -9,7 +9,6 @@ const ProductPopup = () => {
       name: "Dell Laptop",
       price: "₹65,000",
       shortDesc: "Powerful performance for students.",
-      image: "https://via.placeholder.com/250",
       fullDesc: "The Dell Inspiron series offers smooth multitasking, long battery life, and a sleek design — perfect for academic and entertainment use."
     },
     {
@@ -17,7 +16,6 @@ const ProductPopup = () => {
       name: "HP Pavilion",
       price: "₹58,000",
       shortDesc: "Stylish and reliable.",
-      image: "https://via.placeholder.com/250",
       fullDesc: "The HP Pavilion delivers dependable performance and a premium display, ideal for students who need both style and power."
     }
   ];
@@ -28,6 +26,7 @@ const ProductPopup = () => {
   return (
     <div className="product-container">
       <h2>KL University Store</h2>
+
       <div className="product-list">
         {products.map((product) => (
           <div 
@@ -36,7 +35,7 @@ const ProductPopup = () => {
             onClick={() => setSelectedProduct(product)}
           >
             <h3>{product.name}</h3>
-            <p>{product.price}</p>
+            <p><strong>Price:</strong> {product.price}</p>
             <p>{product.shortDesc}</p>
           </div>
         ))}
@@ -46,7 +45,6 @@ const ProductPopup = () => {
       {selectedProduct && (
         <div className="popup-overlay">
           <div className="popup-content">
-            <img src={selectedProduct.image} alt={selectedProduct.name} />
             <h3>{selectedProduct.name}</h3>
             <p><strong>Price:</strong> {selectedProduct.price}</p>
             <p>{selectedProduct.fullDesc}</p>
